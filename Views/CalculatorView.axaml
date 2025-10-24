@@ -1,0 +1,151 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MyModernApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="600"
+             x:Class="MyModernApp.Views.CalculatorView"
+             x:DataType="vm:CalculatorViewModel">
+  
+  <Design.DataContext>
+    <vm:CalculatorViewModel/>
+  </Design.DataContext>
+
+  <Grid Background="#121212" RowDefinitions="Auto,*">
+    <!-- Title -->
+    <Border Grid.Row="0" Padding="20,20,20,10" Background="#1F1F1F">
+      <TextBlock Text="Modern Calculator" FontSize="24" FontWeight="Bold" Foreground="#BB86FC" />
+    </Border>
+
+    <!-- Calculator Content -->
+    <Border Grid.Row="1" Padding="16">
+      <StackPanel Spacing="0">
+        <!-- Display Screen -->
+        <Border Background="#1F1F1F" CornerRadius="16" Padding="20,24" Margin="0,0,0,24" 
+                BoxShadow="0 8 16 #00000040">
+          <Grid RowDefinitions="Auto,Auto">
+            <!-- Previous Operation Display -->
+            <TextBlock Grid.Row="0" Text="{Binding CurrentOperation}" 
+                      FontSize="18" Foreground="#8A8A8E" Margin="0,0,0,8" Opacity="0.7" />
+            
+            <!-- Main Display -->
+            <TextBlock Grid.Row="1" Text="{Binding DisplayValue}" 
+                      FontSize="56" FontWeight="Bold" Foreground="#E8E8E8" 
+                      TextAlignment="Right" VerticalAlignment="Bottom"
+                      Margin="0,8,0,0" />
+          </Grid>
+        </Border>
+
+        <!-- Buttons Grid -->
+        <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" 
+              HorizontalAlignment="Stretch" ColumnSpacing="12" RowSpacing="12">
+          
+          <!-- Row 0: Clear, Backspace, Percent, Divide -->
+          <Button Grid.Column="0" Grid.Row="0" Content="C" 
+                  Command="{Binding ClearCommand}" 
+                  Background="#FF3B30" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="1" Grid.Row="0" Content="←" 
+                  Command="{Binding BackspaceCommand}"
+                  Background="#555555" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="2" Grid.Row="0" Content="%" 
+                  Command="{Binding PercentageCommand}"
+                  Background="#34C759" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="3" Grid.Row="0" Content="÷" 
+                  Command="{Binding DivideCommand}"
+                  Background="#BB86FC" Foreground="White" FontSize="24" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+
+          <!-- Row 1: 7, 8, 9, Multiply -->
+          <Button Grid.Column="0" Grid.Row="1" Content="7" 
+                  Command="{Binding Digit7Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="1" Grid.Row="1" Content="8" 
+                  Command="{Binding Digit8Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="2" Grid.Row="1" Content="9" 
+                  Command="{Binding Digit9Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="3" Grid.Row="1" Content="×" 
+                  Command="{Binding MultiplyCommand}"
+                  Background="#BB86FC" Foreground="White" FontSize="24" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+
+          <!-- Row 2: 4, 5, 6, Minus -->
+          <Button Grid.Column="0" Grid.Row="2" Content="4" 
+                  Command="{Binding Digit4Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="1" Grid.Row="2" Content="5" 
+                  Command="{Binding Digit5Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="2" Grid.Row="2" Content="6" 
+                  Command="{Binding Digit6Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="3" Grid.Row="2" Content="−" 
+                  Command="{Binding MinusCommand}"
+                  Background="#BB86FC" Foreground="White" FontSize="28" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+
+          <!-- Row 3: 1, 2, 3, Plus -->
+          <Button Grid.Column="0" Grid.Row="3" Content="1" 
+                  Command="{Binding Digit1Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="1" Grid.Row="3" Content="2" 
+                  Command="{Binding Digit2Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="2" Grid.Row="3" Content="3" 
+                  Command="{Binding Digit3Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="3" Grid.Row="3" Content="+" 
+                  Command="{Binding PlusCommand}"
+                  Background="#BB86FC" Foreground="White" FontSize="24" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+
+          <!-- Row 4: 0, Decimal, Toggle Sign, Equals (spans 2 columns) -->
+          <Button Grid.Column="0" Grid.Row="4" Content="0" 
+                  Command="{Binding Digit0Command}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="1" Grid.Row="4" Content="." 
+                  Command="{Binding DecimalCommand}"
+                  Background="#2C2C2E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="2" Grid.Row="4" Content="±" 
+                  Command="{Binding ToggleSignCommand}"
+                  Background="#8A8A8E" Foreground="White" FontSize="20" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+          
+          <Button Grid.Column="3" Grid.Row="4" Content="=" 
+                  Command="{Binding EqualsCommand}"
+                  Background="#34C759" Foreground="White" FontSize="24" FontWeight="Bold"
+                  Padding="0,16" CornerRadius="12" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>
